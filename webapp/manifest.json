@@ -1,0 +1,188 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zsorv1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.23.0",
+      "toolsId": "c052d2dc-95d1-41a2-ba9c-3dd661af70f6"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_cusso_req/srvd/sap/zsd_cusso_req/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zsorv1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZP_CUSSO_REQList",
+          "target": "ZP_CUSSO_REQList"
+        },
+        {
+          "pattern": "ZP_CUSSO_REQ({key}):?query:",
+          "name": "ZP_CUSSO_REQObjectPage",
+          "target": "ZP_CUSSO_REQObjectPage"
+        },
+        {
+          "pattern": "ZP_CUSSO_REQ({key})/_cusoitem({key2}):?query:",
+          "name": "ZP_CUSSOITEM_REQObjectPage",
+          "target": "ZP_CUSSOITEM_REQObjectPage"
+        }
+      ],
+      "targets": {
+        "ZP_CUSSO_REQList": {
+          "type": "Component",
+          "id": "ZP_CUSSO_REQList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZP_CUSSO_REQ",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZP_CUSSO_REQ": {
+                  "detail": {
+                    "route": "ZP_CUSSO_REQObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "upload": {
+                      "press": "zsorv1.ext.controller.Upload.uploadHandler",
+                      "visible": true,
+                      "enabled": true,
+                      "requiresSelection": false,
+                      "text": "AI Extraction"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZP_CUSSO_REQObjectPage": {
+          "type": "Component",
+          "id": "ZP_CUSSO_REQObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZP_CUSSO_REQ",
+              "navigation": {
+                "_cusoitem": {
+                  "detail": {
+                    "route": "ZP_CUSSOITEM_REQObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZP_CUSSOITEM_REQObjectPage": {
+          "type": "Component",
+          "id": "ZP_CUSSOITEM_REQObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZP_CUSSO_REQ/_cusoitem"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
